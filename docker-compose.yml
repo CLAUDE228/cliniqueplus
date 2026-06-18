@@ -1,0 +1,35 @@
+services:
+  # Frontend React
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: cliniqueplus-frontend
+    ports:
+      - "8080:80"
+    depends_on:
+      - backend
+    restart: always
+    networks:
+      - clinic-network
+
+  # Backend Spring Boot
+  backend:
+    build:
+      context: ./springboot-backend
+      dockerfile: Dockerfile
+    container_name: cliniqueplus-backend
+    ports:
+      - "8081:8080"
+    volumes:
+      - clinic-data:/data
+    restart: always
+    networks:
+      - clinic-network
+
+networks:
+  clinic-network:
+    driver: bridge
+
+volumes:
+  clinic-data:

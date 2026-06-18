@@ -1,0 +1,6 @@
+{
+  "name": "CliniquePlus",
+  "description": "Système complet de gestion de clinique avec gestion des patients, rendez-vous, alertes de no-show, gestion automatisée de dossier médical et accès rôles pour Médecin, Pharmacien, et Caissier.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
